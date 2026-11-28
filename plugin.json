@@ -11,5 +11,5 @@
   "keywords": ["fictura", "mobile app growth", "paywall", "onboarding", "subscriptions", "analytics", "a/b testing", "attribution", "expo", "react native", "crash reports", "mcp"],
   "license": "MIT",
   "homepage": "https://docs.fictura.co/connections/outgoing/mcp-server",
-  "repository": "https://github.com/Apex-Byte-Technologies/fictura-mcp"
+  "repository": "https://github.com/fictura/fictura-mcp"
 }
