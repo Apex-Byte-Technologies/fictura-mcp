@@ -22,18 +22,18 @@ So the README already "opens with the logo", but it is the wrong logo.
 - Only difference: the hosted ones have rounded corners; the Desktop file is a full square. Same mark, same colors. Directories that crop to a circle or rounded square look fine with either.
 
 ### 3. Most directories show the GitHub org avatar
-Glama's repo listing and MCP Market both pull the **Apex-Byte-Technologies org avatar**, not anything in the repo. So the cleanest fix for those two is the new Fictura org (FTA-64) having the Fictura logo as its avatar.
+Glama's repo listing and MCP Market both pull the **old GitHub org's avatar**, not anything in the repo. So the cleanest fix for those two is the new Fictura org (FTA-64) having the Fictura logo as its avatar.
 
 ### 4. Where each directory stands (checked 2026-11-28)
 
 | Directory | Listed now? | Logo now | How to claim, submit or fix | Account needed | Docs |
 | --- | --- | --- | --- | --- | --- |
 | Official MCP Registry | Yes, `co.fictura/mcp` 0.1.2 | Fictura "F" | Nothing to do. Repo URL needs updating after the org move (FTA-64 owns `server.json`). | none | registry.modelcontextprotocol.io |
-| Glama (repo listing) | Yes, **unclaimed** | Apex org avatar | Add `glama.json` with `maintainers` at repo root, then press Claim. Org repos must use the file. Logo is set in Glama admin after claiming. A repo moved to a new org becomes a new listing and needs a new claim. | Glama, GitHub sign-in | glama.ai/llms.txt, glama.ai/mcp/faq, glama.ai/blog/2025-07-08-what-is-glamajson |
+| Glama (repo listing) | Yes, **unclaimed** | old org avatar | Add `glama.json` with `maintainers` at repo root, then press Claim. Org repos must use the file. Logo is set in Glama admin after claiming. A repo moved to a new org becomes a new listing and needs a new claim. | Glama, GitHub sign-in | glama.ai/llms.txt, glama.ai/mcp/faq, glama.ai/blog/2025-07-08-what-is-glamajson |
 | Glama (connector listing) | Yes, `glama.ai/mcp/connectors/co.fictura/mcp`, **ownership verified** (via registry namespace) | Llama placeholder | Set thumbnail in Glama admin. Not affected by the org move. | same Glama account | same |
 | Smithery | No | n/a | **Cannot be done.** Smithery joined Arcade; CLI, accounts and publishing stopped on 2026-10-31. Only a hand-picked set of verified servers is shown. No submit path exists. | n/a | smithery.ai/future |
 | mcp.so | Yes, `mcp.so/servers/fictura` (from our issue chatmcp/mcpso#6421, closed) | Plain "F" placeholder | No logo field. Ask on the issue or email support@mcp.so to set the icon, add the repo link, fix "no auth" (we use OAuth) and the 44 vs 88 tools mismatch. Paid $39 form exists; not needed. | GitHub | mcp.so/llms.txt, mcp.so/submit |
-| MCP Market | Yes, `mcpmarket.com/server/fictura` | Apex org avatar | No claim flow. Logo follows the GitHub org avatar. Fix via the new org avatar, or email support@mcpmarket.com. Optional $29 for "Official" badge. | unclear | mcpmarket.com/submit |
+| MCP Market | Yes, `mcpmarket.com/server/fictura` | old org avatar | No claim flow. Logo follows the GitHub org avatar. Fix via the new org avatar, or email support@mcpmarket.com. Optional $29 for "Official" badge. | unclear | mcpmarket.com/submit |
 | PulseMCP | No | n/a | Submissions and edits **paused** (since 2026-09-03). It auto-imports from the Official Registry once reopened. Nothing to do but keep the registry entry current. | n/a | pulsemcp.com/submit, pulsemcp.com/api |
 | Cursor | No | n/a | Publisher application at `cursor.com/marketplace/publish` (sign-in needed, form hidden until then). Each plugin is reviewed. Needs a valid `.cursor-plugin/plugin.json` with `logo` pointing at a repo file. Community fallback: cursor.directory. | Cursor | cursor.com/docs/reference/plugins, cursor.com/docs/mcp/install-links |
 | Claude connector directory | No | n/a | Paid Claude account (Owner on Team/Enterprise) submits at `claude.ai/directory/manage` > Submit new > MCP connector. Every tool needs a `title` and `readOnlyHint` or `destructiveHint`. Needs privacy policy URL, support contact, docs URL, icon, permanent slug, test of every tool. Optional second submission: Claude Code plugin bundle from this repo. Auto-scanned, listed as "Community" first. | paid Claude | claude.com/docs/connectors/building/submission, .../review-criteria, claude.com/docs/plugins/submit |
@@ -52,7 +52,7 @@ Nobody can lose access to any Fictura MCP at any point, and each directory shoul
 - Where a new submission is needed instead (for example a new Glama repo listing after the org move), submit the new one, wait until it is approved and live, then remove the old one so only one remains.
 - Never delete, unclaim or change an existing listing, connector, registry entry or config until its replacement is set up **and** checked working (listing loads, logo shows, the server connects).
 - The endpoint `https://mcp.fictura.co/mcp`, the `co.fictura/mcp` registry entry and the `@fictura/mcp` npm package stay as they are in this ticket.
-- After the org move: claim the **new** Glama repo listing first, check it, and only then ask Glama to retire the old Apex one. Same for any listing that shows the old repo URL: add or update to the new URL, check it, then clean up the old.
+- After the org move: claim the **new** Glama repo listing first, check it, and only then ask Glama to retire the old one. Same for any listing that shows the old repo URL: add or update to the new URL, check it, then clean up the old.
 - GitHub keeps redirecting the old repo URL after a transfer, so old links keep working in the meantime.
 
 ### Step A. Repo changes on `arsh/mcp-listings` (after approval, no external writes)
@@ -73,7 +73,7 @@ Nobody can lose access to any Fictura MCP at any point, and each directory shoul
    > Fictura gives your AI agent your mobile app's real paywalls, funnels, experiments, attribution and crashes, and lets it build paywall and onboarding drafts you review before anything goes live.
 
    Leave the Glama badge comment for later, filled in once the listing is claimed under its final URL.
-4. Check: open each image, confirm the README header renders on the branch, confirm `.cursor-plugin/plugin.json` and `openai/plugin.json` paths still resolve, grep the diff for keys/tokens, em dashes and "Apex".
+4. Check: open each image, confirm the README header renders on the branch, confirm `.cursor-plugin/plugin.json` and `openai/plugin.json` paths still resolve, grep the diff for keys/tokens, em dashes and the old company name.
 5. Commit, push, open the PR into `main` (not merged). PR body: what changed, what was tested, what was not done (Smithery, PulseMCP), no AI trailer.
 
 ### Step B. External steps (each one needs Arsh's yes; Arsh does every sign-in)
@@ -94,7 +94,7 @@ Nobody can lose access to any Fictura MCP at any point, and each directory shoul
 
 ## Open questions for Arsh
 1. **Org move timing:** wait for FTA-64 to move the repo before the Glama claim and submissions, or submit now and update later? My pick: do Step A now, do B4 to B7 now (they use `mcp.fictura.co` and `co.fictura`, not the repo URL), but **wait on the Glama repo claim (B2)** because the move makes a new Glama listing anyway.
-2. **Glama maintainers:** just `Arshroop-Saini`, or also `JeffreyEscobar` / `JeffApex` / `Anurag-Apex` (all have write access)?
+2. **Glama maintainers:** just `Arshroop-Saini`, or also the other people with write access?
 3. **README one-liner:** OK with the draft above, or use the registry wording ("Fictura: paywalls, onboarding, subscription analytics, A/B tests, attribution and errors for mobile apps.")?
 4. **Smithery and PulseMCP:** OK to report them to Jeff as blocked (Smithery closed, PulseMCP paused) instead of finding workarounds?
 5. **Paid options:** skip MCP Market $29 "Official" and mcp.so $39? (My pick: skip.)
