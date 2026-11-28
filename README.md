@@ -5,7 +5,7 @@
 <h1 align="center">Fictura MCP server</h1>
 
 <p align="center">
-  Give your AI agent your mobile app's real paywalls, funnels, experiments, attribution and crashes, and let it build paywall and onboarding drafts you review before anything goes live.
+  Fictura gives your AI agent your mobile app's real paywalls, funnels, experiments, attribution and crashes, and lets it build paywall and onboarding drafts you review before anything goes live.
 </p>
 
 <!-- Glama badge: add after the server is listed on glama.ai, for example
